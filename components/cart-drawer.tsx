@@ -67,6 +67,7 @@ export function CartDrawer() {
                 const colorVariant = item.product.colors.find(
                   (c: { name: string; imageUrl: string }) => c.name === item.color
                 );
+                const isOptimisticItem = item.id.startsWith("optimistic-");
                 return (
                   <li
                     key={item.id}
@@ -103,16 +104,21 @@ export function CartDrawer() {
                         <div className="flex items-center border border-border rounded-md">
                           <button
                             onClick={async () => {
+                              if (isOptimisticItem) return;
                               optimisticUpdateQuantity(
                                 item.id,
                                 item.quantity - 1
                               );
-                              await updateQuantity(
-                                item.id,
-                                item.quantity - 1
-                              );
+                              await updateQuantity({
+                                itemId: item.id,
+                                productId: item.productId,
+                                color: item.color,
+                                size: item.size,
+                                quantity: item.quantity - 1,
+                              });
                             }}
-                            className="w-7 h-7 flex items-center justify-center hover:bg-surface-hover transition-colors"
+                            disabled={isOptimisticItem}
+                            className="w-7 h-7 flex items-center justify-center hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             aria-label="Decrease quantity"
                           >
                             <Minus className="w-3 h-3" strokeWidth={1.5} />
@@ -122,16 +128,21 @@ export function CartDrawer() {
                           </span>
                           <button
                             onClick={async () => {
+                              if (isOptimisticItem) return;
                               optimisticUpdateQuantity(
                                 item.id,
                                 item.quantity + 1
                               );
-                              await updateQuantity(
-                                item.id,
-                                item.quantity + 1
-                              );
+                              await updateQuantity({
+                                itemId: item.id,
+                                productId: item.productId,
+                                color: item.color,
+                                size: item.size,
+                                quantity: item.quantity + 1,
+                              });
                             }}
-                            className="w-7 h-7 flex items-center justify-center hover:bg-surface-hover transition-colors"
+                            disabled={isOptimisticItem}
+                            className="w-7 h-7 flex items-center justify-center hover:bg-surface-hover transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                             aria-label="Increase quantity"
                           >
                             <Plus className="w-3 h-3" strokeWidth={1.5} />
@@ -139,14 +150,26 @@ export function CartDrawer() {
                         </div>
                         <button
                           onClick={async () => {
+                            if (isOptimisticItem) return;
                             optimisticRemoveItem(item.id);
-                            await removeFromCart(item.id);
+                            await removeFromCart({
+                              itemId: item.id,
+                              productId: item.productId,
+                              color: item.color,
+                              size: item.size,
+                            });
                           }}
-                          className="text-xs text-muted hover:text-danger transition-colors ml-auto"
+                          disabled={isOptimisticItem}
+                          className="text-xs text-muted hover:text-danger transition-colors ml-auto disabled:opacity-40 disabled:cursor-not-allowed"
                         >
                           Remove
                         </button>
                       </div>
+                      {isOptimisticItem && (
+                        <p className="mt-2 text-[11px] text-muted">
+                          Syncing cart item...
+                        </p>
+                      )}
                     </div>
                   </li>
                 );

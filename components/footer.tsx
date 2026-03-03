@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="border-t border-border/50 mt-auto">
@@ -18,24 +20,24 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-sm text-muted">
               <li>
-                <a href="/products" className="hover:text-foreground transition-colors">
+                <Link href="/products" className="hover:text-foreground transition-colors">
                   All Sneakers
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/products?category=Running" className="hover:text-foreground transition-colors">
+                <Link href="/products?category=Running" className="hover:text-foreground transition-colors">
                   Running
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/products?category=Lifestyle" className="hover:text-foreground transition-colors">
+                <Link href="/products?category=Lifestyle" className="hover:text-foreground transition-colors">
                   Lifestyle
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/products?category=Training" className="hover:text-foreground transition-colors">
+                <Link href="/products?category=Training" className="hover:text-foreground transition-colors">
                   Training
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

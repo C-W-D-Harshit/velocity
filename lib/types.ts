@@ -18,6 +18,14 @@ export type AddToCartInput = {
   size: number;
 };
 
+export type CartItemMutationInput = AddToCartInput & {
+  itemId?: string;
+};
+
+export type UpdateQuantityInput = CartItemMutationInput & {
+  quantity: number;
+};
+
 export type CartAction =
   | { type: "ADD_ITEM"; item: CartItemWithProduct }
   | { type: "REMOVE_ITEM"; itemId: string }

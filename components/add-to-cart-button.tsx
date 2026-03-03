@@ -5,6 +5,7 @@ import { ShoppingBag, Check } from "lucide-react";
 import { useCart } from "./cart-provider";
 import { addToCart } from "@/lib/actions/cart";
 import type { ProductWithColors, CartItemWithProduct } from "@/lib/types";
+import { useRouter } from "next/navigation";
 
 export function AddToCartButton({
   product,
@@ -18,6 +19,7 @@ export function AddToCartButton({
   const { optimisticAddItem, openCart } = useCart();
   const [isPending, startTransition] = useTransition();
   const [justAdded, setJustAdded] = useState(false);
+  const router = useRouter();
 
   const color = selectedColor || product.colors[0]?.name;
   const size = selectedSize;
@@ -43,11 +45,15 @@ export function AddToCartButton({
     openCart();
 
     startTransition(async () => {
-      await addToCart({
-        productId: product.id,
-        color,
-        size,
-      });
+      try {
+        await addToCart({
+          productId: product.id,
+          color,
+          size,
+        });
+      } finally {
+        router.refresh();
+      }
     });
   };
 
